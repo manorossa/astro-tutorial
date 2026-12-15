@@ -1,5 +1,22 @@
 ---
 const pageTitle: string = "About Me";
+
+const identity = {
+	firstName: "Mano",
+	country: "United Kingdom",
+	occupation: "Frontend Software Engineer",
+	hobbies: ["Photography", "Reading", "Coooking", "Nottingham Forest Football Club"],
+};
+
+const skills = [
+	"HTML",
+	"CSS",
+	"JavaScript",
+	"TypeScript",
+	"React",
+	"Next.js",
+	"Astro",
+];
 ---
 
 <html lang="en">
@@ -19,5 +36,17 @@ const pageTitle: string = "About Me";
 		<h2>...and my Astro Journey</h2>
 		<p>Hi there! I'm working through the Astro tutorial.</p>
 		<p>I'll be updating this page as I progress!</p>
+		<p>Here are few facts about me:</p>
+		<ul>
+			<li>My name is {identity.firstName}</li>
+			<li>I live in {identity.country} and I work as a {identity.occupation}</li>
+			{identity.hobbies.length >=2 && <li>My hobbies include: {identity.hobbies[0]} and {identity.hobbies[1]}.</li>}
+		</ul>
+		<p>My skills include:</p>
+		<ul>
+			{skills.map((skill) => (
+				<li>{skill}</li>
+			))}
+		</ul>
 	</body>
 </html>
