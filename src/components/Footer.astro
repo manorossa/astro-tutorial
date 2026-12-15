@@ -1,10 +1,17 @@
 ---
 import Social from './Social.astro';
 ---
-
+<style>
+    footer {
+        display: flex;
+        gap: 0.85rem;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid #ccc;
+        font-size: 0.85rem;
+    }
+</style>
 <footer>
-    <p>Learn more about my projects on:<br>
-        <Social platform="Github" username="manorossa" /><br>
-        <Social platform="LinkedIn" username="in/mano-mylvaganam-b30147145" /><br>
-    </p>
+    <Social platform="Github" username="manorossa" /><br>
+    <Social platform="LinkedIn" username="in/mano-mylvaganam-b30147145" /><br>
 </footer>

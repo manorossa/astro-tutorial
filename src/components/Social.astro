@@ -1,4 +1,14 @@
 ---
 const { platform, username } = Astro.props;
 ---
+<style>
+    a {
+        padding: 0.25rem 0.75rem;
+        color: white;
+        background-color: #4c1d95;
+        text-decoration: none;
+        border-radius: 0.3rem;
+    }
+</style>
+
 <a href={`https://www.${platform}.com/${username}`}>{platform}</a>
