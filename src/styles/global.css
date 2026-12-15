@@ -2,6 +2,7 @@
     --color-primary: #0d0950;
     --color-secondary: #ff9776;
     --color-background: #f1f5f9;
+    --radius-sm: 0.3rem;
 }
 
 html {
@@ -34,7 +35,9 @@ h1 {
     font-size: 1.2rem;
     font-weight: bold;
     padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
 }
+
 .nav-links {
     width: 100%;
     display: none;
@@ -50,6 +53,7 @@ h1 {
     text-transform: uppercase;
     color: var(--color-primary);
     font-weight: bold;
+    border-radius: var(--radius-sm);
 
     &:hover,
     &:focus {
