@@ -1,8 +1,10 @@
 ---
-const platform = "github";
-const username = "manorossa";
+import Social from './Social.astro';
 ---
 
 <footer>
-  <p>Learn more about my projects on <a href={`https://www.${platform}.com/${username}`}>{platform}</a>!</p>
+    <p>Learn more about my projects on:<br>
+        <Social platform="Github" username="manorossa" /><br>
+        <Social platform="LinkedIn" username="in/mano-mylvaganam-b30147145" /><br>
+    </p>
 </footer>
