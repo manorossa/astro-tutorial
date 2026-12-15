@@ -21,6 +21,10 @@ const skills = [
 const happy: boolean = true;
 const finished: boolean = false;
 const goal: number = 3;
+
+const skillColor = "crimson";
+const fontWeight = "bold";
+const textCase = "uppercase";
 ---
 
 <html lang="en">
@@ -31,6 +35,17 @@ const goal: number = 3;
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro | {pageTitle}</title>
+		<style define:vars={{skillColor, fontWeight, textCase}}>
+			h1 {
+				color: purple;
+				font-size: 4rem;
+			}
+			.skill {
+				font-weight: var(--fontWeight);
+				color: var(--skillColor);
+				text-transform: var(--textCase);
+			}
+    	</style>
 	</head>
 	<body>
 		<a href="/">Home</a> | 
@@ -49,7 +64,7 @@ const goal: number = 3;
 		<p>My skills include:</p>
 		<ul>
 			{skills.map((skill) => (
-				<li>{skill}</li>
+				<li class="skill">{skill}</li>
 			))}
 		</ul>
 		{happy && <p>I'm happy to be learning Astro!</p>}
