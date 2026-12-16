@@ -1,4 +1,6 @@
 ---
+import BaseLayout from "./BaseLayout.astro";
+
 const { frontmatter } = Astro.props;
 
 const { title, author, description, pubDate, tags, image } = frontmatter;
@@ -10,38 +12,38 @@ const formattedDate = pubDate ? new Date(pubDate).toLocaleDateString("en-GB", {
 }) : false;
 ---
 
-<style>
-    .summary {
-        font-style: italic;
-        color: #333;
-    }
-    .tag {
-        display: inline-block;
-        background-color: var(--color-secondary);
-        color: #333;
-        padding: 0.2rem 0.5rem;
-        margin-right: 0.5rem;
-        border-radius: var(--radius-sm);
-        font-size: 0.9rem;
-    }
-    .post-image {
-        max-width: 100%;
-        height: auto;
-        margin: 1.5rem 0;
-    }
-</style>
-<meta charset="utf-8" />
-<h1>{title}</h1>
-<p>Written by: {author}</p>
-{formattedDate && <p>Published on: {formattedDate}</p>}
-{tags && tags.length > 0 && tags.map((tag: string) => (
-    <p class="tag">{tag}</p>
-))}
-<hr />
-{frontmatter.description && (
-    <h2>Summary</h2>
-    <p class="summary">{description}</p>
+<BaseLayout pageTitle={title}>
+    <style>
+        .summary {
+            font-style: italic;
+            color: #333;
+        }
+        .tag {
+            display: inline-block;
+            background-color: var(--color-secondary);
+            color: #333;
+            padding: 0.2rem 0.5rem;
+            margin-right: 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+        }
+        .post-image {
+            max-width: 100%;
+            height: auto;
+            margin: 1.5rem 0;
+        }
+    </style>
+    <p>Written by: {author}</p>
+    {formattedDate && <p>Published on: {formattedDate}</p>}
+    {tags && tags.length > 0 && tags.map((tag: string) => (
+        <p class="tag">{tag}</p>
+    ))}
     <hr />
-)}
-{image && <img class="post-image" src={image.url} alt={image.alt} width="300" />}
-<slot />
+    {frontmatter.description && (
+        <h2>Summary</h2>
+        <p class="summary">{description}</p>
+        <hr />
+    )}
+    {image && <img class="post-image" src={image.url} alt={image.alt} width="300" />}
+    <slot />
+</BaseLayout>
