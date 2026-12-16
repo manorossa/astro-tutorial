@@ -1,7 +1,7 @@
 ---
 const { frontmatter } = Astro.props;
 
-const { title, author, description, pubDate } = frontmatter;
+const { title, author, description, pubDate, tags } = frontmatter;
 
 const formattedDate = pubDate ? new Date(pubDate).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -15,11 +15,23 @@ const formattedDate = pubDate ? new Date(pubDate).toLocaleDateString("en-GB", {
         font-style: italic;
         color: #333;
     }
+    .tag {
+        display: inline-block;
+        background-color: var(--color-secondary);
+        color: #333;
+        padding: 0.2rem 0.5rem;
+        margin-right: 0.5rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.9rem;
+    }
 </style>
 <meta charset="utf-8" />
 <h1>{title}</h1>
 <p>Written by: {author}</p>
 {formattedDate && <p>Published on: {formattedDate}</p>}
+{tags && tags.length > 0 && tags.map((tag: string) => (
+    <p class="tag">{tag}</p>
+))}
 <hr />
 {frontmatter.description && (
     <h2>Summary</h2>
