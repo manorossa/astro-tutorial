@@ -1,7 +1,29 @@
 ---
 const { frontmatter } = Astro.props;
+
+const { title, author, description, pubDate } = frontmatter;
+
+const formattedDate = pubDate ? new Date(pubDate).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+}) : false;
 ---
+
+<style>
+    .summary {
+        font-style: italic;
+        color: #333;
+    }
+</style>
 <meta charset="utf-8" />
-<h1>{frontmatter.title}</h1>
-<p>Written by {frontmatter.author}</p>
+<h1>{title}</h1>
+<p>Written by: {author}</p>
+{formattedDate && <p>Published on: {formattedDate}</p>}
+<hr />
+{frontmatter.description && (
+    <h2>Summary</h2>
+    <p class="summary">{description}</p>
+    <hr />
+)}
 <slot />
